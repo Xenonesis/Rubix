@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Solver</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Rubik's Cube Solver</h1>
+            <p>Generate a scrambled cube and watch it get solved step by step</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <button id="scrambleBtn" class="btn primary">Scramble Cube</button>
+                <button id="solveBtn" class="btn success" disabled>Solve Cube</button>
+                <button id="resetBtn" class="btn secondary">Reset to Solved</button>
+                <button id="stepBtn" class="btn info" disabled>Next Step</button>
+            </div>
+
+            <div class="cube-container">
+                <div id="cubeDisplay" class="cube-display">
+                    <!-- Cube SVG will be inserted here -->
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="status">
+                    <h3>Status: <span id="statusText">Solved</span></h3>
+                    <p>Moves: <span id="moveCount">0</span></p>
+                </div>
+
+                <div class="solution-steps">
+                    <h3>Solution Steps</h3>
+                    <div id="stepsList" class="steps-list">
+                        <p class="no-steps">No solution steps yet. Scramble the cube and solve it!</p>
+                    </div>
+                </div>
+
+                <div class="manual-controls">
+                    <h3>Manual Controls</h3>
+                    <div class="face-controls">
+                        <div class="control-row">
+                            <button class="face-btn" data-face="U" data-direction="cw">U</button>
+                            <button class="face-btn" data-face="U" data-direction="ccw">U'</button>
+                            <button class="face-btn" data-face="D" data-direction="cw">D</button>
+                            <button class="face-btn" data-face="D" data-direction="ccw">D'</button>
+                        </div>
+                        <div class="control-row">
+                            <button class="face-btn" data-face="F" data-direction="cw">F</button>
+                            <button class="face-btn" data-face="F" data-direction="ccw">F'</button>
+                            <button class="face-btn" data-face="B" data-direction="cw">B</button>
+                            <button class="face-btn" data-face="B" data-direction="ccw">B'</button>
+                        </div>
+                        <div class="control-row">
+                            <button class="face-btn" data-face="L" data-direction="cw">L</button>
+                            <button class="face-btn" data-face="L" data-direction="ccw">L'</button>
+                            <button class="face-btn" data-face="R" data-direction="cw">R</button>
+                            <button class="face-btn" data-face="R" data-direction="ccw">R'</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="rubiksCube.js"></script>
+    <script src="solver.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
